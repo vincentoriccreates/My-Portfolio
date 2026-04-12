@@ -508,21 +508,18 @@
     .tool-chip img{width:20px;height:20px;object-fit:contain;border-radius:4px;flex-shrink:0}
 
     /* ════════════════════════════════════════════
-       CERTIFICATES — redesigned card style
-       Clean card with image preview + hover "View"
+       CERTIFICATES — portfolio-themed dark card
     ════════════════════════════════════════════ */
     .cert-grid-new{
       display:grid;
       grid-template-columns:repeat(3,1fr);
-      gap:20px;
+      gap:22px;
     }
 
     .cert-card-new{
-      /* Dark glass */
-      background:rgba(12,16,26,0.82);
-      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-      border:1px solid rgba(59,130,246,.18);
-      border-radius:18px;
+      background:var(--dark2);
+      border:1px solid var(--border);
+      border-radius:20px;
       overflow:hidden;
       display:flex;flex-direction:column;
       transition:border-color .3s,transform .3s,box-shadow .3s;
@@ -530,73 +527,126 @@
       cursor:pointer;
     }
     .cert-card-new:hover{
-      border-color:rgba(59,130,246,.5);
-      transform:translateY(-5px);
-      box-shadow:0 16px 48px rgba(59,130,246,.15);
+      border-color:rgba(59,130,246,.45);
+      transform:translateY(-6px);
+      box-shadow:0 20px 56px rgba(59,130,246,.14);
     }
 
-    /* Header: icon + name + description */
-    .cert-header-area{
-      display:flex;align-items:flex-start;gap:14px;
-      padding:22px 22px 16px;
+    /* Top accent bar */
+    .cert-card-top{
+      height:3px;
+      background:linear-gradient(90deg,var(--blue),var(--blue-lt));
+      width:100%;
+      flex-shrink:0;
     }
-    /* Cisco logo icon box — blue accent */
+
+    /* Logo + title row */
+    .cert-card-head{
+      display:flex;align-items:center;gap:14px;
+      padding:22px 22px 0;
+    }
+
+    /* Cisco Networking Academy logo box */
     .cert-cisco-icon{
-      flex-shrink:0;width:72px;height:60px;
-      border:2px solid var(--blue);border-radius:6px;
+      flex-shrink:0;
+      width:48px;height:48px;
+      background:rgba(59,130,246,.1);
+      border:1px solid rgba(59,130,246,.25);
+      border-radius:12px;
       display:flex;align-items:center;justify-content:center;
-      background:rgba(59,130,246,.08);
     }
-    .cert-cisco-icon svg{width:44px;height:auto;color:var(--blue)}
-    .cert-header-text{flex:1;min-width:0}
-    .cert-name-link{
-      display:inline-flex;align-items:center;gap:5px;
-      font-family:var(--font-h);font-size:.88rem;font-weight:700;
-      color:var(--blue-lt);margin-bottom:0;line-height:1.3;
+    .cert-cisco-icon svg{
+      width:30px;height:30px;
+      color:var(--blue);
     }
-    .cert-name-link svg{flex-shrink:0;color:var(--blue-lt)}
-    /* Descriptions hidden — display only title/date/academy/skills */
-    .cert-short-desc{display:none;}
 
-    /* Stats row: Issued / Hours / Academy — matches Cisco card layout */
+    /* Certificate title — white */
+    .cert-title-white{
+      font-family:var(--font-h);
+      font-size:.95rem;font-weight:800;
+      color:var(--white);
+      line-height:1.3;
+      letter-spacing:-.01em;
+    }
+
+    /* Issuer sub-label */
+    .cert-issuer-sub{
+      font-size:11px;color:var(--blue-lt);
+      font-weight:600;margin-top:2px;
+    }
+
+    /* Divider */
+    .cert-divider{
+      height:1px;background:var(--border);
+      margin:14px 22px 0;
+    }
+
+    /* Stats strip */
     .cert-stats{
-      display:grid;grid-template-columns:1fr 1fr;
-      border-top:1px solid rgba(255,255,255,.07);
-      border-bottom:1px solid rgba(255,255,255,.07);
+      display:flex;gap:0;
+      padding:14px 22px;
     }
-    .cert-stat{padding:11px 14px;border-right:1px solid rgba(255,255,255,.07);}
-    .cert-stat:last-child{border-right:none}
-    .cert-stat-label{font-size:8.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gray2);margin-bottom:3px;}
-    .cert-stat-value{font-family:var(--font-h);font-size:.82rem;font-weight:700;color:var(--off);}
+    .cert-stat{
+      flex:1;
+    }
+    .cert-stat+.cert-stat{
+      border-left:1px solid var(--border);
+      padding-left:16px;
+    }
+    .cert-stat-label{
+      font-size:9px;font-weight:700;
+      letter-spacing:.14em;text-transform:uppercase;
+      color:var(--gray2);margin-bottom:3px;
+    }
+    .cert-stat-value{
+      font-family:var(--font-h);font-size:.82rem;
+      font-weight:700;color:var(--off);
+    }
 
-    /* Skills row */
-    .cert-skills-area{padding:12px 22px 18px}
-    .cert-skills-label{font-size:8.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gray2);margin-bottom:8px;}
+    /* Skills tag area */
+    .cert-skills-area{
+      padding:0 22px 20px;
+    }
+    .cert-skills-label{
+      font-size:9px;font-weight:700;
+      letter-spacing:.14em;text-transform:uppercase;
+      color:var(--gray2);margin-bottom:8px;
+    }
     .cert-skill-pill{
-      display:inline-block;
-      background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);
-      border-radius:6px;padding:3px 10px;font-size:11.5px;font-weight:600;color:var(--blue-lt);
+      display:inline-flex;align-items:center;gap:5px;
+      background:rgba(59,130,246,.1);
+      border:1px solid rgba(59,130,246,.22);
+      border-radius:6px;
+      padding:3px 10px;
+      font-size:11.5px;font-weight:600;
+      color:var(--blue-lt);
+    }
+    .cert-skill-pill::before{
+      content:'';width:5px;height:5px;
+      border-radius:50%;background:var(--blue);
+      flex-shrink:0;
     }
 
-    /* Hover "View" overlay on whole card */
+    /* Hover "View Certificate" overlay */
     .cert-view-overlay{
       position:absolute;inset:0;
-      background:rgba(6,9,20,.62);
+      background:rgba(6,9,20,.7);
       display:flex;align-items:center;justify-content:center;
-      opacity:0;transition:opacity .3s;border-radius:18px;
+      opacity:0;transition:opacity .3s;border-radius:20px;
     }
     .cert-card-new:hover .cert-view-overlay{opacity:1}
     .cert-view-chip{
-      display:flex;align-items:center;gap:7px;
-      background:var(--white);color:var(--black);
-      border-radius:999px;padding:9px 20px;
-      font-size:13px;font-weight:700;
-      transform:translateY(8px);
-      transition:transform .3s var(--ease);
+      display:flex;align-items:center;gap:8px;
+      background:var(--blue);color:var(--white);
+      border-radius:999px;padding:10px 22px;
+      font-size:13.5px;font-weight:700;
+      transform:translateY(10px);
+      transition:transform .32s var(--ease),box-shadow .2s;
+      box-shadow:0 8px 24px rgba(59,130,246,.4);
     }
     .cert-card-new:hover .cert-view-chip{transform:translateY(0)}
 
-    /* Credly button */
+    /* Credly link */
     .credly-link{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:999px;padding:10px 22px;font-size:13.5px;font-weight:600;color:var(--blue-lt);margin-bottom:32px;transition:background .2s,box-shadow .2s}
     .credly-link:hover{background:rgba(59,130,246,.16);box-shadow:0 0 24px rgba(59,130,246,.2)}
 
@@ -613,16 +663,119 @@
     .social-card:hover .social-ext{gap:8px}
 
     /* ─── CONTACT ─── */
-    .contact-cta{background:var(--dark2);border:1px solid var(--border);border-radius:24px;padding:64px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
-    .contact-cta::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(59,130,246,.1) 0%,transparent 65%);right:-100px;top:-100px;pointer-events:none}
-    .contact-cta-text h2{font-family:var(--font-h);font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;color:var(--white);letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
-    .contact-cta-text p{font-size:15px;color:var(--gray);line-height:1.75;max-width:380px}
-    .contact-details{display:flex;flex-direction:column;gap:14px;flex-shrink:0}
-    .contact-row{display:flex;align-items:center;gap:14px;background:var(--dark3);border:1px solid var(--border2);border-radius:12px;padding:14px 20px;min-width:280px;transition:border-color .2s}
-    .contact-row:hover{border-color:rgba(59,130,246,.3)}
-    .contact-ic{width:38px;height:38px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-    .contact-lbl{font-size:11px;color:var(--gray2);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-    .contact-val{font-family:var(--font-h);font-size:1rem;font-weight:700;color:var(--white)}
+    /* ─── CONTACT — redesigned ─── */
+    .contact-cta{
+      position:relative;overflow:hidden;
+      background:var(--dark2);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:72px 64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:48px;
+    }
+    /* Gradient mesh background */
+    .contact-cta::before{
+      content:'';position:absolute;
+      width:600px;height:600px;
+      background:radial-gradient(circle,rgba(59,130,246,.12) 0%,transparent 60%);
+      right:-120px;top:-160px;pointer-events:none;
+    }
+    .contact-cta::after{
+      content:'';position:absolute;
+      width:300px;height:300px;
+      background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 65%);
+      left:-60px;bottom:-80px;pointer-events:none;
+    }
+    .contact-cta-text{position:relative;z-index:1}
+    .contact-eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--blue);margin-bottom:18px;
+    }
+    .contact-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--blue);border-radius:2px}
+    .contact-cta-text h2{
+      font-family:var(--font-h);
+      font-size:clamp(2rem,4.5vw,3.2rem);
+      font-weight:800;color:var(--white);
+      letter-spacing:-.04em;line-height:1.05;
+      margin-bottom:16px;
+    }
+    .contact-cta-text h2 em{
+      font-style:normal;
+      -webkit-text-stroke:1.5px var(--blue-lt);
+      color:transparent;
+    }
+    .contact-cta-text p{font-size:15px;color:var(--gray);line-height:1.8;max-width:400px}
+
+    /* CTA button — matches portfolio btn-primary style */
+    .contact-send-btn{
+      display:inline-flex;align-items:center;gap:10px;
+      margin-top:32px;
+      background:transparent;
+      color:var(--white);
+      border:1px solid var(--border2);
+      border-radius:12px;
+      padding:14px 28px;
+      font-family:var(--font-h);
+      font-size:15px;font-weight:700;
+      letter-spacing:-.01em;
+      position:relative;overflow:hidden;
+      transition:border-color .3s,color .3s,box-shadow .3s,transform .2s;
+    }
+    .contact-send-btn::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(59,130,246,.18) 0%,rgba(99,102,241,.12) 100%);
+      opacity:0;transition:opacity .3s;
+    }
+    .contact-send-btn:hover{
+      border-color:rgba(59,130,246,.5);
+      color:var(--blue-lt);
+      box-shadow:0 0 28px rgba(59,130,246,.2);
+      transform:translateY(-2px);
+    }
+    .contact-send-btn:hover::before{opacity:1}
+    .contact-send-btn .btn-icon{
+      width:34px;height:34px;
+      background:var(--blue);
+      border-radius:8px;
+      display:flex;align-items:center;justify-content:center;
+      transition:background .2s,transform .2s;
+      flex-shrink:0;
+    }
+    .contact-send-btn:hover .btn-icon{background:#2563eb;transform:translateX(2px)}
+
+    /* Right side — contact cards */
+    .contact-details{
+      display:flex;flex-direction:column;gap:14px;
+      flex-shrink:0;
+      position:relative;z-index:1;
+    }
+    .contact-row{
+      display:flex;align-items:center;gap:14px;
+      background:var(--dark3);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 22px;
+      min-width:300px;
+      transition:border-color .25s,background .25s,transform .2s;
+    }
+    .contact-row:hover{
+      border-color:rgba(59,130,246,.35);
+      background:rgba(59,130,246,.04);
+      transform:translateX(-3px);
+    }
+    .contact-ic{
+      width:40px;height:40px;
+      background:rgba(59,130,246,.1);
+      border:1px solid rgba(59,130,246,.22);
+      border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:17px;flex-shrink:0;
+    }
+    .contact-lbl{font-size:10.5px;color:var(--gray2);font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+    .contact-val{font-family:var(--font-h);font-size:.98rem;font-weight:700;color:var(--white)}
 
     /* ─── FOOTER ─── */
     .footer{border-top:1px solid var(--border);padding:36px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -672,8 +825,9 @@
       .cert-grid-new{grid-template-columns:1fr}
       .cert-card-new.full{grid-column:auto}
       .social-strip{grid-template-columns:1fr 1fr}
-      .contact-cta{flex-direction:column;align-items:flex-start;padding:36px 24px}
+      .contact-cta{flex-direction:column;align-items:flex-start;padding:40px 28px}
       .contact-details{width:100%}.contact-row{min-width:unset}
+      .contact-send-btn{width:100%;justify-content:center}
       .footer{flex-direction:column;text-align:center;gap:12px}.footer-links{justify-content:center}
     }
     @media(max-width:400px){.social-strip{grid-template-columns:1fr}}
@@ -1066,139 +1220,193 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
     </a>
 
-    <!-- Cisco logo as reusable SVG symbol -->
+        <!-- Cisco Networking Academy logo — reusable SVG symbol (blue bridge mark) -->
     <svg style="display:none" aria-hidden="true">
-      <symbol id="cisco-cert-icon" viewBox="0 0 100 56">
-        <!-- Cisco wordmark bars (the official "bridge" logo pattern) -->
-        <!-- Center bar (tallest) -->
-        <rect x="44" y="0" width="12" height="56" rx="4" fill="currentColor"/>
-        <!-- Left bars -->
-        <rect x="27" y="8" width="10" height="40" rx="3" fill="currentColor"/>
-        <rect x="11" y="17" width="9" height="22" rx="3" fill="currentColor"/>
-        <rect x="0"  y="24" width="6" height="8"  rx="2" fill="currentColor"/>
-        <!-- Right bars -->
-        <rect x="63" y="8" width="10" height="40" rx="3" fill="currentColor"/>
-        <rect x="80" y="17" width="9" height="22" rx="3" fill="currentColor"/>
-        <rect x="94" y="24" width="6" height="8"  rx="2" fill="currentColor"/>
+      <symbol id="cisco-na-icon" viewBox="0 0 120 72">
+        <!-- Cisco bridge/arch logo: 7 arched bars, tallest center -->
+        <!-- Outer left tiny -->
+        <rect x="0"   y="30" width="8"  height="12" rx="3" fill="currentColor"/>
+        <!-- Left small -->
+        <rect x="13"  y="18" width="10" height="36" rx="3" fill="currentColor"/>
+        <!-- Left medium -->
+        <rect x="28"  y="8"  width="12" height="56" rx="4" fill="currentColor"/>
+        <!-- Center tall -->
+        <rect x="44"  y="0"  width="14" height="72" rx="5" fill="currentColor"/>
+        <!-- Right medium -->
+        <rect x="63"  y="8"  width="12" height="56" rx="4" fill="currentColor"/>
+        <!-- Right small -->
+        <rect x="78"  y="18" width="10" height="36" rx="3" fill="currentColor"/>
+        <!-- Outer right tiny -->
+        <rect x="93"  y="30" width="8"  height="12" rx="3" fill="currentColor"/>
       </symbol>
     </svg>
 
     <div class="cert-grid-new">
 
-      <!-- 1. Operating Systems Basics — Oct 16 2025 / 12h -->
       <div class="cert-card-new reveal" data-img="https://raw.githubusercontent.com/vincentoriccreates/My-Portfolio/refs/heads/main/Operating_Systems_Basics_certificate.jpg">
-        <div class="cert-header-area">
+        <div class="cert-card-top"></div>
+        <div class="cert-card-head">
           <div class="cert-cisco-icon">
-            <svg viewBox="0 0 100 56" width="44" height="24"><use href="#cisco-cert-icon"/></svg>
+            <svg viewBox="0 0 120 72" width="32" height="20"><use href="#cisco-na-icon"/></svg>
           </div>
-          <div class="cert-header-text">
-            <div class="cert-name-link">
-              Operating Systems Basics
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <div class="cert-short-desc">Start learning the basics of computer and mobile devices operating systems.</div>
+          <div>
+            <div class="cert-title-white">Operating Systems Basics</div>
+            <div class="cert-issuer-sub">Cisco Networking Academy</div>
           </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-stats">
-          <div class="cert-stat"><div class="cert-stat-label">Issued Date</div><div class="cert-stat-value">Oct 16, 2025</div></div>          <div class="cert-stat"><div class="cert-stat-label">Academy</div><div class="cert-stat-value">Networking Academy</div></div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Issued Date</div>
+            <div class="cert-stat-value">Oct 16, 2025</div>
+          </div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Academy</div>
+            <div class="cert-stat-value">Networking Academy</div>
+          </div>
         </div>
-        <div class="cert-view-overlay"><div class="cert-view-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View Certificate</div></div>
+        <div class="cert-view-overlay">
+          <div class="cert-view-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            View Certificate
+          </div>
+        </div>
       </div>
-
-      <!-- 2. Computer Hardware Basics — Oct 15 2025 / 6h -->
       <div class="cert-card-new reveal" style="transition-delay:.08s" data-img="https://raw.githubusercontent.com/vincentoriccreates/My-Portfolio/refs/heads/main/Computer_Hardware_Basics_certificate.jpg">
-        <div class="cert-header-area">
+        <div class="cert-card-top"></div>
+        <div class="cert-card-head">
           <div class="cert-cisco-icon">
-            <svg viewBox="0 0 100 56" width="44" height="24"><use href="#cisco-cert-icon"/></svg>
+            <svg viewBox="0 0 120 72" width="32" height="20"><use href="#cisco-na-icon"/></svg>
           </div>
-          <div class="cert-header-text">
-            <div class="cert-name-link">
-              Computer Hardware Basics
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <div class="cert-short-desc">Start learning the basics of computer hardware and discover the components of PCs, laptops and mobile devices.</div>
+          <div>
+            <div class="cert-title-white">Computer Hardware Basics</div>
+            <div class="cert-issuer-sub">Cisco Networking Academy</div>
           </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-stats">
-          <div class="cert-stat"><div class="cert-stat-label">Issued Date</div><div class="cert-stat-value">Oct 15, 2025</div></div>          <div class="cert-stat"><div class="cert-stat-label">Academy</div><div class="cert-stat-value">Networking Academy</div></div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Issued Date</div>
+            <div class="cert-stat-value">Oct 15, 2025</div>
+          </div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Academy</div>
+            <div class="cert-stat-value">Networking Academy</div>
+          </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-skills-area">
-          <div class="cert-skills-label">Skills You Learn</div>
+          <div class="cert-skills-label">Skills</div>
           <span class="cert-skill-pill">Computer Hardware Basics</span>
         </div>
-        <div class="cert-view-overlay"><div class="cert-view-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View Certificate</div></div>
+        <div class="cert-view-overlay">
+          <div class="cert-view-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            View Certificate
+          </div>
+        </div>
       </div>
-
-      <!-- 3. Networking Basics — Oct 14 2025 / 22h -->
       <div class="cert-card-new reveal" style="transition-delay:.16s" data-img="https://raw.githubusercontent.com/vincentoriccreates/My-Portfolio/refs/heads/main/Networking_Basics_certificate.jpg">
-        <div class="cert-header-area">
+        <div class="cert-card-top"></div>
+        <div class="cert-card-head">
           <div class="cert-cisco-icon">
-            <svg viewBox="0 0 100 56" width="44" height="24"><use href="#cisco-cert-icon"/></svg>
+            <svg viewBox="0 0 120 72" width="32" height="20"><use href="#cisco-na-icon"/></svg>
           </div>
-          <div class="cert-header-text">
-            <div class="cert-name-link">
-              Networking Basics
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <div class="cert-short-desc">Start learning the basics of computer networking and discover how networks operate.</div>
+          <div>
+            <div class="cert-title-white">Networking Basics</div>
+            <div class="cert-issuer-sub">Cisco Networking Academy</div>
           </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-stats">
-          <div class="cert-stat"><div class="cert-stat-label">Issued Date</div><div class="cert-stat-value">Oct 14, 2025</div></div>          <div class="cert-stat"><div class="cert-stat-label">Academy</div><div class="cert-stat-value">Networking Academy</div></div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Issued Date</div>
+            <div class="cert-stat-value">Oct 14, 2025</div>
+          </div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Academy</div>
+            <div class="cert-stat-value">Networking Academy</div>
+          </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-skills-area">
-          <div class="cert-skills-label">Skills You Learn</div>
+          <div class="cert-skills-label">Skills</div>
           <span class="cert-skill-pill">Networking Basics</span>
         </div>
-        <div class="cert-view-overlay"><div class="cert-view-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View Certificate</div></div>
+        <div class="cert-view-overlay">
+          <div class="cert-view-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            View Certificate
+          </div>
+        </div>
       </div>
-
-      <!-- 4. Python Essentials 1 — Oct 12 2025 / 30h -->
       <div class="cert-card-new reveal" style="transition-delay:.24s" data-img="https://raw.githubusercontent.com/vincentoriccreates/My-Portfolio/refs/heads/main/Python_Essentials_1_certificate.jpg">
-        <div class="cert-header-area">
+        <div class="cert-card-top"></div>
+        <div class="cert-card-head">
           <div class="cert-cisco-icon">
-            <svg viewBox="0 0 100 56" width="44" height="24"><use href="#cisco-cert-icon"/></svg>
+            <svg viewBox="0 0 120 72" width="32" height="20"><use href="#cisco-na-icon"/></svg>
           </div>
-          <div class="cert-header-text">
-            <div class="cert-name-link">
-              Python Essentials 1
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <div class="cert-short-desc">Learn fundamental concepts of computer programming and start building coding skills with the Python programming language.</div>
+          <div>
+            <div class="cert-title-white">Python Essentials 1</div>
+            <div class="cert-issuer-sub">Cisco Networking Academy</div>
           </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-stats">
-          <div class="cert-stat"><div class="cert-stat-label">Issued Date</div><div class="cert-stat-value">Oct 12, 2025</div></div>          <div class="cert-stat"><div class="cert-stat-label">Academy</div><div class="cert-stat-value">Networking Academy</div></div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Issued Date</div>
+            <div class="cert-stat-value">Oct 12, 2025</div>
+          </div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Academy</div>
+            <div class="cert-stat-value">Networking Academy</div>
+          </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-skills-area">
-          <div class="cert-skills-label">Skills You Learn</div>
+          <div class="cert-skills-label">Skills</div>
           <span class="cert-skill-pill">Python Essentials 1</span>
         </div>
-        <div class="cert-view-overlay"><div class="cert-view-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View Certificate</div></div>
+        <div class="cert-view-overlay">
+          <div class="cert-view-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            View Certificate
+          </div>
+        </div>
       </div>
-
-      <!-- 5. Introduction to Cybersecurity — Oct 12 2025 / 6h -->
       <div class="cert-card-new reveal" style="transition-delay:.32s" data-img="https://raw.githubusercontent.com/vincentoriccreates/My-Portfolio/refs/heads/main/Introduction_to_Cybersecurity_certificate.jpg">
-        <div class="cert-header-area">
+        <div class="cert-card-top"></div>
+        <div class="cert-card-head">
           <div class="cert-cisco-icon">
-            <svg viewBox="0 0 100 56" width="44" height="24"><use href="#cisco-cert-icon"/></svg>
+            <svg viewBox="0 0 120 72" width="32" height="20"><use href="#cisco-na-icon"/></svg>
           </div>
-          <div class="cert-header-text">
-            <div class="cert-name-link">
-              Introduction to Cybersecurity
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <div class="cert-short-desc">Explore the exciting field of cybersecurity and why cybersecurity is a future-proof career.</div>
+          <div>
+            <div class="cert-title-white">Introduction to Cybersecurity</div>
+            <div class="cert-issuer-sub">Cisco Networking Academy</div>
           </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-stats">
-          <div class="cert-stat"><div class="cert-stat-label">Issued Date</div><div class="cert-stat-value">Oct 12, 2025</div></div>          <div class="cert-stat"><div class="cert-stat-label">Academy</div><div class="cert-stat-value">Networking Academy</div></div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Issued Date</div>
+            <div class="cert-stat-value">Oct 12, 2025</div>
+          </div>
+          <div class="cert-stat">
+            <div class="cert-stat-label">Academy</div>
+            <div class="cert-stat-value">Networking Academy</div>
+          </div>
         </div>
+        <div class="cert-divider"></div>
         <div class="cert-skills-area">
-          <div class="cert-skills-label">Skills You Learn</div>
+          <div class="cert-skills-label">Skills</div>
           <span class="cert-skill-pill">Introduction to Cybersecurity</span>
         </div>
-        <div class="cert-view-overlay"><div class="cert-view-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View Certificate</div></div>
+        <div class="cert-view-overlay">
+          <div class="cert-view-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            View Certificate
+          </div>
+        </div>
       </div>
 
     </div><!-- /cert-grid-new -->
@@ -1209,17 +1417,39 @@
 <section class="section" id="contact">
   <div class="container">
     <div class="contact-cta reveal">
+
+      <!-- Left: copy + CTA -->
       <div class="contact-cta-text">
-        <h2>Let's work<br>together.</h2>
+        <div class="contact-eyebrow">Let's Connect</div>
+        <h2>Let's work<br><em>together.</em></h2>
         <p>Have a project in mind? I'd love to hear about it. Send me a message and let's make something great together.</p>
-        <a href="mailto:oricv71@gmail.com" class="btn-primary" style="margin-top:28px;display:inline-flex">
-          Send a Message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+
+        <a href="mailto:oricv71@gmail.com" class="contact-send-btn">
+          <span class="btn-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </span>
+          Send a Message
         </a>
       </div>
+
+      <!-- Right: contact info cards -->
       <div class="contact-details">
-        <a class="contact-row" href="tel:09269340806"><div class="contact-ic">📞</div><div><div class="contact-lbl">Phone</div><div class="contact-val">09269340806</div></div></a>
-        <a class="contact-row" href="mailto:oricv71@gmail.com"><div class="contact-ic">✉️</div><div><div class="contact-lbl">Email</div><div class="contact-val">oricv71@gmail.com</div></div></a>
+        <a class="contact-row" href="tel:09269340806">
+          <div class="contact-ic">📞</div>
+          <div>
+            <div class="contact-lbl">Phone</div>
+            <div class="contact-val">09269340806</div>
+          </div>
+        </a>
+        <a class="contact-row" href="mailto:oricv71@gmail.com">
+          <div class="contact-ic">✉️</div>
+          <div>
+            <div class="contact-lbl">Email</div>
+            <div class="contact-val">oricv71@gmail.com</div>
+          </div>
+        </a>
       </div>
+
     </div>
   </div>
 </section>
@@ -1240,7 +1470,7 @@
 </footer>
 
 <!-- ═══ JAVASCRIPT ═══ -->
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 (function(){
 
   /* ── Custom Cursor ── */
@@ -1360,7 +1590,7 @@
       tX=0;tY=0;
       /* Let lerp glide back to 0 then stop */
       function glideBack(){
-           rX=lerp2(rX,0,.1);rY=lerp2(rY,0,.1);
+        rX=lerp2(rX,0,.1);rY=lerp2(rY,0,.1);
         card.style.transform='perspective(800px) rotateX('+rX+'deg) rotateY('+rY+'deg) scale3d(1,1,1)';
         if(Math.abs(rX)>0.05||Math.abs(rY)>0.05){requestAnimationFrame(glideBack)}
         else{card.style.transform='';cancelAnimationFrame(raf);raf=null;}
