@@ -458,8 +458,195 @@
     }
     .img-modal-close:hover{background:rgba(59,130,246,.7)}
 
-    /* ─── SERVICES ─── */
-    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+    /* ════════════════════════════════════════════
+       ABOUT ME
+    ════════════════════════════════════════════ */
+    .about-layout{
+      display:grid;
+      grid-template-columns:1fr 1.6fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    /* Left — decorative stat/identity column */
+    .about-left{ display:flex; flex-direction:column; gap:20px; }
+
+    .about-identity{
+      background:var(--dark2);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:32px 28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .about-identity::before{
+      content:'';position:absolute;
+      width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle,rgba(59,130,246,.1) 0%,transparent 65%);
+      right:-40px;top:-40px;pointer-events:none;
+    }
+    .about-identity-name{
+      font-family:var(--font-h);font-size:1.4rem;font-weight:800;
+      color:var(--white);letter-spacing:-.03em;margin-bottom:4px;
+    }
+    .about-identity-role{
+      font-size:13px;color:var(--blue-lt);font-weight:600;
+      margin-bottom:20px;
+    }
+    .about-stats{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .about-stat-box{
+      background:rgba(59,130,246,.07);
+      border:1px solid rgba(59,130,246,.15);
+      border-radius:12px;padding:14px 16px;
+      transition:border-color .2s,background .2s;
+    }
+    .about-stat-box:hover{
+      border-color:rgba(59,130,246,.35);
+      background:rgba(59,130,246,.12);
+    }
+    .about-stat-num{
+      font-family:var(--font-h);font-size:1.5rem;font-weight:800;
+      color:var(--blue-lt);letter-spacing:-.03em;
+      line-height:1;margin-bottom:4px;
+    }
+    .about-stat-label{font-size:11px;color:var(--gray);font-weight:500;}
+
+    /* Specialty chips */
+    .about-chips{
+      display:flex;flex-wrap:wrap;gap:8px;
+    }
+    .about-chip{
+      display:inline-flex;align-items:center;gap:6px;
+      background:var(--dark2);border:1px solid var(--border);
+      border-radius:8px;padding:7px 12px;
+      font-size:12.5px;color:var(--off);font-weight:500;
+      transition:border-color .2s,color .2s;
+    }
+    .about-chip:hover{border-color:var(--blue);color:var(--blue-lt);}
+    .about-chip-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+
+    /* Right — text */
+    .about-right{}
+    .about-body{
+      display:flex;flex-direction:column;gap:18px;
+    }
+    .about-para{
+      font-size:1.05rem;color:var(--gray);line-height:1.85;font-weight:400;
+    }
+    .about-para strong{color:var(--white);font-weight:600;}
+
+    /* Values row */
+    .about-values{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:12px;margin-top:8px;
+    }
+    .about-val{
+      background:var(--dark2);border:1px solid var(--border);
+      border-radius:12px;padding:16px 14px;
+      display:flex;flex-direction:column;gap:6px;
+      transition:border-color .25s,transform .2s;
+    }
+    .about-val:hover{border-color:rgba(59,130,246,.35);transform:translateY(-3px);}
+    .about-val-icon{font-size:20px;line-height:1;}
+    .about-val-label{
+      font-family:var(--font-h);font-size:.82rem;font-weight:700;
+      color:var(--white);letter-spacing:-.01em;
+    }
+    .about-val-sub{font-size:11.5px;color:var(--gray);line-height:1.4;}
+
+    @media(max-width:900px){
+      .about-layout{grid-template-columns:1fr}
+      .about-left{order:2}
+      .about-right{order:1}
+    }
+    @media(max-width:640px){
+      .about-values{grid-template-columns:1fr 1fr}
+      .about-stats{grid-template-columns:1fr 1fr}
+    }
+
+
+    /* ════════════════════════════════════════════
+       SERVICES — redesigned list-style cards
+    ════════════════════════════════════════════ */
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+    .svc-card{
+      background:var(--dark2);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:0;
+      display:flex;flex-direction:column;
+      position:relative;overflow:hidden;
+      transition:border-color .3s,transform .3s,box-shadow .3s;
+    }
+    .svc-card::before{
+      content:'';position:absolute;
+      width:180px;height:180px;border-radius:50%;
+      background:radial-gradient(circle,rgba(59,130,246,.07) 0%,transparent 65%);
+      right:-30px;bottom:-30px;pointer-events:none;
+    }
+    .svc-card:hover{
+      border-color:rgba(59,130,246,.38);
+      transform:translateY(-5px);
+      box-shadow:0 20px 50px rgba(0,0,0,.45);
+    }
+    /* Top blue line accent */
+    .svc-card-accent{
+      height:3px;
+      background:linear-gradient(90deg,var(--blue),var(--blue-lt));
+      width:100%;flex-shrink:0;
+    }
+    /* Card header */
+    .svc-head{
+      display:flex;align-items:center;gap:14px;
+      padding:24px 24px 16px;
+    }
+    .svc-icon-wrap{
+      width:48px;height:48px;border-radius:14px;
+      background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.22);
+      display:flex;align-items:center;justify-content:center;font-size:22px;
+      flex-shrink:0;
+    }
+    .svc-title{
+      font-family:var(--font-h);font-size:1.05rem;font-weight:800;
+      color:var(--white);letter-spacing:-.01em;
+    }
+    .svc-subtitle{font-size:12px;color:var(--blue-lt);font-weight:500;margin-top:2px;}
+    /* Divider */
+    .svc-line{height:1px;background:var(--border);margin:0 24px;}
+    /* Service list items */
+    .svc-list{
+      list-style:none;
+      display:flex;flex-direction:column;
+      padding:16px 24px 24px;gap:10px;
+      flex:1;
+      position:relative;z-index:1;
+    }
+    .svc-list li{
+      display:flex;align-items:center;gap:10px;
+      font-size:14px;color:var(--gray);font-weight:400;
+      transition:color .2s;
+    }
+    .svc-list li:hover{color:var(--off);}
+    .svc-bullet{
+      width:20px;height:20px;border-radius:6px;
+      background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);
+      display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;
+    }
+    .svc-bullet svg{width:10px;height:10px;color:var(--blue-lt);}
+
+    @media(max-width:900px){.services-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.services-grid{grid-template-columns:1fr}}
+
+    /* ─── SERVICES ─── removed ─── */
+    .services-grid-old{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
     .svc-card{background:var(--dark2);border:1px solid var(--border);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;}
     .svc-card::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.08) 0%,transparent 65%);right:-40px;bottom:-40px;pointer-events:none;}
     .svc-card:hover{border-color:rgba(59,130,246,.35);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -859,6 +1046,7 @@
     <button class="drawer-x" id="drawerX" aria-label="Close menu">✕</button>
   </div>
   <nav class="drawer-nav" id="drawerNav">
+    <a href="#about"     class="dlink">About</a>
     <a href="#projects"  class="dlink">Work</a>
     <a href="#services"  class="dlink">Services</a>
     <a href="#contact"   class="dlink">Contact</a>
@@ -881,6 +1069,7 @@
 <header class="nav" id="nav">
   <div class="nav-logo">Vincent<em>.</em></div>
   <ul class="nav-links">
+    <li><a href="#about">About</a></li>
     <li><a href="#projects">Work</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -978,6 +1167,96 @@
   <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
 </section>
 
+<!-- ═══ ABOUT ME ═══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div>
+        <div class="sec-eyebrow">Who I Am</div>
+        <h2 class="sec-title">About Me</h2>
+      </div>
+    </div>
+
+    <div class="about-layout">
+
+      <!-- LEFT — identity card + stats + chips -->
+      <div class="about-left reveal">
+
+        <!-- Identity card -->
+        <div class="about-identity">
+          <div class="about-identity-name">Vincent Oric</div>
+          <div class="about-identity-role">WordPress Developer &amp; Graphic Designer</div>
+          <div class="about-stats">
+            <div class="about-stat-box">
+              <div class="about-stat-num">3+</div>
+              <div class="about-stat-label">Years Experience</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="about-stat-num">20+</div>
+              <div class="about-stat-label">Projects Done</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="about-stat-num">3</div>
+              <div class="about-stat-label">Services Offered</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="about-stat-num">100%</div>
+              <div class="about-stat-label">Client Focus</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialty chips -->
+        <div class="about-chips">
+          <span class="about-chip"><span class="about-chip-dot"></span>WordPress Dev</span>
+          <span class="about-chip"><span class="about-chip-dot"></span>Graphic Design</span>
+          <span class="about-chip"><span class="about-chip-dot"></span>Landing Pages</span>
+          <span class="about-chip"><span class="about-chip-dot"></span>Virtual Assistant</span>
+          <span class="about-chip"><span class="about-chip-dot"></span>Canva </span>
+          <span class="about-chip"><span class="about-chip-dot"></span>PHP / MySQL</span>
+        </div>
+
+      </div>
+
+      <!-- RIGHT — text content -->
+      <div class="about-right reveal" style="transition-delay:.12s">
+        <div class="about-body">
+          <p class="about-para">
+            I am a <strong>dedicated freelancer</strong> with experience in WordPress website development and graphic design.
+            I specialize in creating <strong>responsive websites</strong>, landing pages, business graphics, and providing
+            virtual assistant support.
+          </p>
+          <p class="about-para">
+            I focus on delivering <strong>quality work</strong>, clear communication, and on-time results. Whether you need
+            a professional website, attractive branding materials, or dependable online support — I am ready to help.
+          </p>
+
+          <!-- Core values row -->
+          <div class="about-values">
+            <div class="about-val">
+              <div class="about-val-icon">🎯</div>
+              <div class="about-val-label">Quality First</div>
+              <div class="about-val-sub">Delivering polished, pixel-perfect results every time.</div>
+            </div>
+            <div class="about-val">
+              <div class="about-val-icon">💬</div>
+              <div class="about-val-label">Clear Comms</div>
+              <div class="about-val-sub">Transparent updates and responsive communication.</div>
+            </div>
+            <div class="about-val">
+              <div class="about-val-icon">⏱</div>
+              <div class="about-val-label">On-Time</div>
+              <div class="about-val-sub">Committed to deadlines and reliable delivery.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ═══ PROJECTS ═══ -->
 <section class="section" id="projects">
   <div class="container">
@@ -1064,7 +1343,7 @@
         <div class="design-body">
           <div class="design-cat">Posters</div>
           <div class="design-title">Event & Promotional Posters</div>
-          <p class="design-desc">Bold, eye-catching poster designs crafted for events, promotions, and announcements — combining strong typography with vivid imagery to deliver a clear, impactful message.</p>
+          <p class="design-desc">Created a collection of creative poster and promotional layouts for tourism and coffee shop businesses. Applied effective branding to attract customers, promote services, and boost business visibility.</p>
         </div>
       </div>
 
@@ -1082,7 +1361,7 @@
         <div class="design-body">
           <div class="design-cat">Menus</div>
           <div class="design-title">Restaurant & Food Menu Layouts</div>
-          <p class="design-desc">Professionally designed food menus that balance aesthetic appeal with readability — elegant layouts, appetizing photography, and clear pricing to enhance the dining experience.</p>
+          <p class="design-desc">Designed a series of professional menu layouts for resorts, restaurants, and cafés, including buffet, tea, cocktail, and coffee menus. Created visually appealing menu presentations to enhance customer experience and support business marketing.</p>
         </div>
       </div>
 
@@ -1100,7 +1379,7 @@
         <div class="design-body">
           <div class="design-cat">T-shirt Designs</div>
           <div class="design-title">Custom Apparel & Merch Graphics</div>
-          <p class="design-desc">Creative and print-ready t-shirt graphics tailored for brands, events, and organizations — from minimalist logo placements to full illustrated artwork that looks great on fabric.</p>
+          <p class="design-desc">Designed a collection of custom T-shirt mockups featuring creative island-inspired graphics and modern apparel branding concepts. </p>
         </div>
       </div>
 
@@ -1115,17 +1394,125 @@
       <div>
         <div class="sec-eyebrow">What I Offer</div>
         <h2 class="sec-title">Services</h2>
-        <p class="sec-sub">Here's how I can help your business grow. More service details coming soon.</p>
+        <p class="sec-sub">Tailored solutions to help your business grow online.</p>
       </div>
     </div>
     <div class="services-grid">
-      <div class="svc-card reveal"><div class="svc-icon">🌐</div><div class="svc-title">WordPress Development</div><p class="svc-desc">Custom WordPress websites built from scratch — fully responsive, SEO-optimised, and tailored to your brand. Includes plugin configuration, cPanel setup, and hosting management.</p><div class="svc-tags"><span class="svc-tag">WordPress</span><span class="svc-tag">PHP</span><span class="svc-tag">cPanel</span></div></div>
-      <div class="svc-card reveal" style="transition-delay:.1s"><div class="svc-icon">🎨</div><div class="svc-title">Graphic Design</div><p class="svc-desc">Eye-catching visual content for social media, branding, and print — logos, flyers, banners, infographics, and presentations that make your brand stand out.</p><div class="svc-tags"><span class="svc-tag">Canva</span><span class="svc-tag">Photoshop</span><span class="svc-tag">Branding</span></div></div>
-      <div class="svc-card reveal" style="transition-delay:.2s"><div class="svc-icon">⚙️</div><div class="svc-title">Web App Development</div><p class="svc-desc">Custom web-based systems built with PHP, HTML, CSS, and JavaScript — from inventory management systems to calculators and trip planners.</p><div class="svc-tags"><span class="svc-tag">PHP</span><span class="svc-tag">MySQL</span><span class="svc-tag">JavaScript</span></div></div>
-      <div class="svc-card placeholder reveal" style="transition-delay:.3s"><div class="svc-icon">🔜</div><div class="svc-title">More Coming Soon</div><p class="svc-desc svc-note">Additional services will be listed here. Please reach out to discuss your specific needs.</p></div>
+      <div class="svc-card reveal">
+        <div class="svc-card-accent"></div>
+        <div class="svc-head">
+          <div class="svc-icon-wrap">🌐</div>
+          <div>
+            <div class="svc-title">WordPress Development</div>
+            <div class="svc-subtitle">Websites built to perform</div>
+          </div>
+        </div>
+        <div class="svc-line"></div>
+        <ul class="svc-list">
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Business Websites
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Landing Pages
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                WooCommerce Stores
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Website Redesign
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Website Maintenance
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Speed Optimization
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Bug Fixes
+              </li>
+        </ul>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.1s">
+        <div class="svc-card-accent"></div>
+        <div class="svc-head">
+          <div class="svc-icon-wrap">🎨</div>
+          <div>
+            <div class="svc-title">Graphic Design</div>
+            <div class="svc-subtitle">Visuals that make you stand out</div>
+          </div>
+        </div>
+        <div class="svc-line"></div>
+        <ul class="svc-list">
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Social Media Posts
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Flyers &amp; Brochures
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Logos
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Banners
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Canva Designs
+              </li>
+        </ul>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.2s">
+        <div class="svc-card-accent"></div>
+        <div class="svc-head">
+          <div class="svc-icon-wrap">🤝</div>
+          <div>
+            <div class="svc-title">Virtual Assistant</div>
+            <div class="svc-subtitle">Remote support you can rely on</div>
+          </div>
+        </div>
+        <div class="svc-line"></div>
+        <ul class="svc-list">
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Data Entry
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Email Management
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Web Research
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Product Listing
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Content Upload
+              </li>
+              <li>
+                <span class="svc-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Admin Support
+              </li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
+
 
 <!-- ═══ EXPERIENCE ═══ -->
 <section class="section" id="experience">
@@ -1179,7 +1566,27 @@
         </div>
       </div>
     </div>
-   
+    <div class="reveal" style="margin-top:52px">
+      <div class="sec-eyebrow" style="margin-bottom:20px">🛠 Tools I Use</div>
+      <div class="tools-grid">
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/canva.svg" style="filter:invert(1) sepia(1) saturate(5) hue-rotate(175deg)" alt="">Canva</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobephotoshop.svg" style="filter:invert(.6) sepia(1) saturate(3) hue-rotate(190deg)" alt="">Photoshop</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/figma.svg" style="filter:invert(1)" alt="">Figma</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/wordpress.svg" style="filter:invert(1)" alt="">WordPress</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/visualstudiocode.svg" style="filter:invert(.4) sepia(1) saturate(3) hue-rotate(185deg)" alt="">VS Code</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg" style="filter:invert(1)" alt="">Git / GitHub</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/google.svg" style="filter:invert(1)" alt="">Google Workspace</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/googleanalytics.svg" style="filter:invert(.5) sepia(1) saturate(3) hue-rotate(170deg)" alt="">Google Analytics</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/xampp.svg" style="filter:invert(1)" alt="">XAMPP</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/googlechrome.svg" style="filter:invert(1)" alt="">Chrome DevTools</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" style="filter:invert(1)" alt="">ChatGPT</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/slack.svg" style="filter:invert(1)" alt="">Slack</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/trello.svg" style="filter:invert(.3) sepia(1) saturate(3) hue-rotate(185deg)" alt="">Trello</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/asana.svg" style="filter:invert(.3) sepia(1) saturate(4) hue-rotate(340deg)" alt="">Asana</span>
+        <span class="tool-chip"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/microsoftoffice.svg" style="filter:invert(.4) sepia(1) saturate(3) hue-rotate(340deg)" alt="">MS Office</span>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ════════════════════════════════════════════════
